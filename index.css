@@ -3,7 +3,7 @@
 }
 
 .subContent1{
-    background-image: url("bg/samplebg.jpeg");
+    background-image: url("bg/samplebg11.jpg");
     
     text-align: center;
     font-size: xx-large;
@@ -31,7 +31,7 @@
 }
 
 .subContent2{
-    background-image: url("bg/samplebg2.jpeg");
+    background-image: url("bg/samplebg12.jpg");
 
     font-size: xx-large;
 
@@ -45,7 +45,7 @@
 }
 
 .subContent3{
-    background-image: url("bg/samplebg3.jpeg");
+    background-image: url("bg/samplebg13.jpg");
 
     /* height: 85vh; */
 
@@ -61,7 +61,7 @@
 }
 
 .subContent4{
-    background-image: url("bg/samplebg4.jpeg");
+    background-image: url("bg/samplebg14.jpg");
 
     font-size: xx-large;
 
@@ -175,4 +175,8 @@ a {
 .siteBtn img{
     height: 0.75em;
     width: 0.75em;
+}
+
+a, h1, h2, h3, h4, h5, h6, p{
+    font-family:Arial, Helvetica, sans-serif
 }
