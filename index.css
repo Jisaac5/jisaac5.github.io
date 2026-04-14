@@ -33,19 +33,13 @@
 .subContent2{
     background-image: url("bg/samplebg2.jpeg");
 
-    /* padding: 100px 40px 60px 40px; */
-    padding-left: 40px;
-    padding-right: 40px;
-    /* height: 95vh; */
-
-    font-size: larger;
-    text-align:center;
+    font-size: xx-large;
 
     display:flex;
     flex-direction: row;
-    /* justify-content: space-evenly; */
+    justify-content: center;
     align-items: center;
-    gap: 5vw;
+    gap: 10%;
 
     scroll-snap-align: start;
 }
@@ -59,17 +53,15 @@
 
     display:flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
-    gap: 40px;
+    gap: 1%;
 
     scroll-snap-align: start;
 }
 
 .subContent4{
     background-image: url("bg/samplebg4.jpeg");
-
-    /* height: 85vh; */
 
     font-size: xx-large;
 
@@ -80,6 +72,63 @@
     gap: 40px;
 
     scroll-snap-align: start;
+}
+
+.projectDiv {
+    height: 100%;
+    width: 100%;
+
+    /* background-color: gray; */
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5%;
+}
+
+a {
+    color:white;
+    text-decoration:none;
+}
+
+.projectTile{
+    background-color: rgba(255, 255, 255, 0.40);
+    height:75%;
+    width:20%;
+    font-size:x-large;
+
+    padding: 1% 1% 1% 1%;
+    align-items:center;
+    align-content:center;
+    justify-content: center;
+    text-align: center;
+
+    border: solid black 1px;
+    border-radius: 2%;
+}
+
+.languageRow{
+    margin-top:2%;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    align-content:center;
+    justify-content: center;
+    text-align: center;
+    gap:1%;
+}
+
+.languageBox{
+    color:white;
+    text-shadow: 0px 0px 0px black;
+    font-size:large;
+    font-weight: bold;
+    font-family: arial;
+
+    padding: 1.5% 1.5% 1.5% 1.5%;
+    background-color: rgba(0, 0, 0, 0.20);
+    border: solid black 1px;
+    border-radius: 2%;
 }
 
 .univDiv{

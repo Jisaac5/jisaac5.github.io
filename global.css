@@ -30,7 +30,7 @@ html, body{
     position: fixed;
 }
 
-.globalHeader h1, .globalHeader a {
+.globalHeader h1, .globalHeader a, .footer{
     color: white;
     text-decoration: none;
     text-shadow: 3px 3px 3px black;
@@ -49,6 +49,18 @@ html, body{
 
 .globalHeader a:hover{
     color: yellow;
+}
+
+.footer{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    padding-left:0.5%;
+    padding-bottom:0.5%;
+    font-size:medium;
+    width: 100%;
+    color: white;
+    text-align: left;
 }
 
 .content{
