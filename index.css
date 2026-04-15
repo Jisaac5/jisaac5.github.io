@@ -1,6 +1,6 @@
-.content p, .content a, .content h1{
+/* .content p, .content a, .content h1{
     font-family:'Times New Roman', Times, serif;
-}
+} */
 
 .subContent1{
     background-image: url("bg/samplebg11.jpg");
@@ -172,11 +172,15 @@ a {
     align-items: center;
 }
 
+.siteBtn{
+    border-radius: 3%;
+}
+
 .siteBtn img{
     height: 0.75em;
     width: 0.75em;
 }
 
-a, h1, h2, h3, h4, h5, h6, p{
-    font-family:Arial, Helvetica, sans-serif
+a, h1, h2, h3, h4, h5, h6, p, ul{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
 }
