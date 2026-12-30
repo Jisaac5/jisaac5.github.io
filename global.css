@@ -13,7 +13,6 @@ html, body{
     height: 100%;
 }
 
-/* Site-wide serif font. Headings, paragraphs, links and lists inherit it. */
 body{
     font-family: "Poppins", Arial, sans-serif;
 }
@@ -36,7 +35,7 @@ img{
     gap: 10px;
 }
 
-/* Name shown in the upper right corner */
+/* Watermark */
 .navName{
     position: fixed;
     top: 16px;
