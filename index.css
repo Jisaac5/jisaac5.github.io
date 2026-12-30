@@ -1,9 +1,5 @@
-/* .content p, .content a, .content h1{
-    font-family:'Times New Roman', Times, serif;
-} */
-
 .subContent1{
-    background-image: url("bg/samplebg11.jpg");
+    background-image: url("bg/samplebg1.jpg");
     
     text-align: center;
     font-size: xx-large;
@@ -31,7 +27,21 @@
 }
 
 .subContent2{
-    background-image: url("bg/samplebg12.jpg");
+    background-image: url("bg/samplebg2.jpg");
+
+    font-size: xx-large;
+
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10%;
+
+    scroll-snap-align: start;
+}
+
+.subContent5{
+    background-image: url("bg/samplebg3.jpg");
 
     font-size: xx-large;
 
@@ -45,7 +55,7 @@
 }
 
 .subContent3{
-    background-image: url("bg/samplebg13.jpg");
+    background-image: url("bg/samplebg4.jpg");
 
     /* height: 85vh; */
 
@@ -61,7 +71,7 @@
 }
 
 .subContent4{
-    background-image: url("bg/samplebg14.jpg");
+    background-image: url("bg/samplebg5.jpg");
 
     font-size: xx-large;
 
@@ -74,61 +84,9 @@
     scroll-snap-align: start;
 }
 
-.projectDiv {
-    height: 100%;
-    width: 100%;
-
-    /* background-color: gray; */
-    display:flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 5%;
-}
-
 a {
     color:white;
     text-decoration:none;
-}
-
-.projectTile{
-    background-color: rgba(255, 255, 255, 0.40);
-    height:75%;
-    width:20%;
-    font-size:x-large;
-
-    padding: 1% 1% 1% 1%;
-    align-items:center;
-    align-content:center;
-    justify-content: center;
-    text-align: center;
-
-    border: solid black 1px;
-    border-radius: 2%;
-}
-
-.languageRow{
-    margin-top:2%;
-    display:flex;
-    flex-direction:row;
-    align-items:center;
-    align-content:center;
-    justify-content: center;
-    text-align: center;
-    gap:1%;
-}
-
-.languageBox{
-    color:white;
-    text-shadow: 0px 0px 0px black;
-    font-size:large;
-    font-weight: bold;
-    font-family: arial;
-
-    padding: 1.5% 1.5% 1.5% 1.5%;
-    background-color: rgba(0, 0, 0, 0.20);
-    border: solid black 1px;
-    border-radius: 2%;
 }
 
 .univDiv{
@@ -164,23 +122,207 @@ a {
 }
 
 .socials{
-    width: 100%;
-    gap: 1%;
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+    gap: 80px;
 }
 
-.siteBtn{
-    border-radius: 3%;
+/* Large clickable logos */
+.logoLink img{
+    display: block;
+    height: clamp(96px, 16vw, 180px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.8));
+    transition: transform 0.3s ease;
 }
 
-.siteBtn img{
-    height: 0.75em;
-    width: 0.75em;
+.logoLink:hover img,
+.logoLink:focus-visible img{
+    transform: scale(1.12);
 }
 
-a, h1, h2, h3, h4, h5, h6, p, ul{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+/* ---------- Project showcase ---------- */
+
+.showcase{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.detailStack{
+    display: grid;
+    gap: 16px;
+}
+
+.projectTile{
+    background-color: rgba(0, 0, 30, 0.40);
+    border: solid 1px black;
+    border-radius: 8px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+
+    font-size: clamp(22px, 4vh, 32px);
+    text-align: center;
+}
+
+.projectTile h2{
+    font-size: 1.6em;
+}
+
+/* All detail tiles share one spot, so the box keeps the same size */
+.is-carousel .detailStack > .projectTile{
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.is-carousel .detailStack > .projectTile.is-active{
+    opacity: 1;
+    visibility: visible;
+}
+
+.languageRow{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.languageBox{
+    padding: 4px 10px;
+    font-size: 0.75em;
+    font-weight: bold;
+    background-color: rgba(106, 90, 205, 0.55);
+    border: solid 1px black;
+    border-radius: 4px;
+    text-shadow: none;
+}
+
+.tileList{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.compactTile{
+    flex: 1;
+    padding: 12px;
+
+    font: inherit;
+font-size: 20px;
+font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 3px black;
+
+    background-color: rgba(0, 0, 30, 0.40);
+    border: solid 1px black;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.compactTile:hover{
+    background-color: rgba(106, 90, 205, 0.55);
+}
+
+/* The project shown on the left */
+.compactTile[aria-pressed="true"]{
+    background-color: rgba(106, 90, 205, 0.9);
+}
+
+/* Wider screens: taller tiles, scaled to the window height */
+@media (min-width: 701px){
+    .detailStack{
+        min-height: min(62vh, 620px);
+    }
+}
+
+/* Narrow screens: details on top, titles underneath */
+@media (max-width: 700px){
+    /* keep the last titles clear of the navigation widget */
+    .subContent3{
+        padding-bottom: 185px;
+    }
+
+    .showcase{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projectTile{
+        padding: 16px;
+        font-size: 20px;
+    }
+
+    .tileList{
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .compactTile{
+        flex: 1 1 40%;
+        padding: 8px;
+        font-size: 15px;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablets */
+@media (max-width: 900px){
+    .subContent1,
+    .subContent2,
+    .subContent3,
+    .subContent4,
+    .subContent5{
+        font-size: x-large;
+    }
+
+    /* stack the side-by-side sections */
+    .subContent1,
+    .subContent2,
+    .subContent5{
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .listSplit{
+        justify-content: center;
+        gap: 10%;
+        text-align: left;
+    }
+
+    /* forced line breaks look awkward once the text reflows */
+    .content h1 br,
+    .content h2 br,
+    .content p br{
+        display: none;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px){
+    .subContent1,
+    .subContent2,
+    .subContent3,
+    .subContent4,
+    .subContent5{
+        font-size: large;
+    }
+
+    .socials{
+        gap: 40px;
+    }
 }

@@ -2,6 +2,9 @@
 
 <html class="mainpage">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="global.css">
         <link rel="stylesheet" href="index.css">
         <title>Jiro Serote - Portfolio</title>
@@ -9,24 +12,25 @@
 
     <body>
         <header class="globalHeader">
-            <a href="#intro">Introduction</a>
-            <h2>|</h2>
-            <a href="#education">Education</a>
-            <h2>|</h2>
-            <a href="#projects">Projects</a>
-            <h2>|</h2>
-            <a href="#contact">Contact</a>
+            <span class="navName"><i class="bi bi-person-fill" aria-hidden="true"></i> Jiro's Portfolio</span>
+            <nav class="timeline">
+                <a href="#intro" aria-current="location"><i class="bi bi-person-fill" aria-hidden="true"></i>Introduction</a>
+                <a href="#education"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i>Education</a>
+                <a href="#work"><i class="bi bi-briefcase-fill" aria-hidden="true"></i>Work</a>
+                <a href="#projects"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a>
+                <a href="#contact"><i class="bi bi-envelope-fill" aria-hidden="true"></i>Contact</a>
+            </nav>
         </header>
         
         <section id="intro">
             <div class="content subContent1">
                 <div>
-                    <h1>I'm <u>Jiro</u>, a student<br> in Computer Science</h1>
+                    <h1><span>I'm <u>Jiro</u>, a student<br> in Computer Science</span></h1>
                     <hr>
                     <p>I specialize in Machine Learning and have experience <br>working on web & software development</p>
                 </div>
                 <div>
-                    <h2>Most of my experience is with <u>Python</u>,<br> but I've also used:</h2>
+                    <h3>I have experience using:</h3>
                     <div class="listSplit">
                         <ul>
                             <li>C++</li>
@@ -39,6 +43,7 @@
                             <li>JavaScript</li>
                             <li>PHP</li>
                             <li>SQL</li>
+                            <li>VBA</li>
                         </ul>
                         
                     </div>
@@ -48,14 +53,16 @@
 
         <section id="education">
             <div class="content subContent2">
-                <h1>My education history:</h1>
+                <h1><i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>My education history:</span></h1>
                 <div>
-                    <h2>Senior High School - STEM</h2>
+                    <h2>Senior High School</h2>
+                    <h4><i>STEM Strand</i></h4>
                     <hr>
                     <p>(2019-2021) Tagaytay City Science National High School</p>
                     <br>
 
-                    <h2>College - BS Computer Science</h2>
+                    <h2>College</h2>
+                    <h4><i>BS Computer Science</i></h4>
                     <hr>
                     <p>(2021-2022) Batangas State University - Alangilan Campus</p>
                     <p>(2022-Now) Mapúa Malayan Colleges Laguna</p>
@@ -63,11 +70,25 @@
             </div>
         </section>
 
+        <section id="work">
+            <div class="content subContent5">
+                <h1><i class="bi bi-briefcase-fill" aria-hidden="true"></i><span>My work history:</span></h1>
+                <div>
+                    <h2>Test & Product Engineering Intern</h2>
+                    <h4><i>STMicroelectronics, Inc.</i></h4>
+                    <hr>
+                    <p>(June 2026 - October 2026) Assisted in production line product testing & in-office report analysis.</p>
+                    <br>
+                </div>
+            </div>
+        </section>
+
         <section id="projects">
             <div class="content subContent3">
-                <h1>Projects</h1>
-                <div class="projectDiv">
-                    <a class="projectTile">
+                <h1><i class="bi bi-code-slash" aria-hidden="true"></i><span>Projects</span></h1>
+                <div class="showcase">
+                    <div class="detailStack">
+                    <div class="projectTile">
                         <h2>MakiAnnotate</h2>
                         <hr>
                         <p>A data annotation tool that was purpose-built for calculating annotator consensus & automatically fetching document image metadata.</p>
@@ -76,7 +97,7 @@
                             <div class="languageBox">HTML</div>
                             <div class="languageBox">Python</div>
                         </div>
-                    </a>
+                    </div>
                     <div class="projectTile">
                         <h2>HireSwift</h2>
                         <hr>
@@ -96,8 +117,6 @@
                             <div class="languageBox">Python</div>
                         </div>
                     </div>
-                </div>
-                <div class="projectDiv">
                     <div class="projectTile">
                         <h2>Library Book Manager</h2>
                         <hr>
@@ -115,6 +134,9 @@
                             <div class="languageBox">GameMaker Language</div>
                         </div>
                     </div>
+                    </div>
+                    <!-- showcase.js adds one button here for each tile -->
+                    <div class="tileList"></div>
                 </div>
             </div>
         </section>
@@ -122,17 +144,17 @@
         <section id="contact">
             <div class="content subContent4">
                 <div>
-                    <h1>I can be found here:</h1>
+                    <h1><i class="bi bi-envelope-fill" aria-hidden="true"></i><span>I can be found here:</span></h1>
                 </div>
                 <div class="socials">
-                    <div class="siteBtn githubBtn">
-                        <a href="https://github.com/Jisaac5" target="_blank"><img src="assets/GitHub Logo.png" id="githubLogo"> GitHub</a>
-                    </div>
-                    <div class="siteBtn linkedInBtn">
-                        <a href="https://www.linkedin.com/in/jiro-isaac-serote-81743a401/" target="_blank"><img src="assets/LinkedIn Logo.png" id="githubLogo"> LinkedIn</a>
-                    </div>
+                    <a class="logoLink" href="https://github.com/Jisaac5" target="_blank" aria-label="GitHub"><img src="assets/GitHub Logo.png" alt="GitHub"></a>
+                    <a class="logoLink" href="https://www.linkedin.com/in/jiro-isaac-serote-81743a401/" target="_blank" aria-label="LinkedIn"><img src="assets/LinkedIn Logo.png" alt="LinkedIn"></a>
                 </div>
             </div>
         </section>
+
+        <script src="nav.js"></script>
+        <script src="background.js"></script>
+        <script src="showcase.js"></script>
     </body>
 </html>

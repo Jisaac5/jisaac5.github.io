@@ -13,42 +13,112 @@ html, body{
     height: 100%;
 }
 
-.globalHeader{
-    color: white;
-    width: 100%;
-    height: 2.5vh;
-    padding: 1.25vh 10px 1.25vh 10px;
-    display:flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    gap: 5%;
-    
-    /* background-color: white; */
-    /* border: black solid 1px; */
-
-    position: fixed;
+/* Site-wide serif font. Headings, paragraphs, links and lists inherit it. */
+body{
+    font-family: "Poppins", Arial, sans-serif;
 }
 
-.globalHeader h1, .globalHeader a, .footer{
+img{
+    max-width: 100%;
+}
+
+/* ---------- Navigation timeline (bottom right) ---------- */
+
+.globalHeader{
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Name shown in the upper right corner */
+.navName{
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    pointer-events: none;
+
+    color: white;
+    font-size: xx-large;
+    font-weight: bold;
+    text-shadow: 0 0 4px black, 2px 2px 3px black;
+    transition: opacity linear 0.3s, visibility linear 0.3s;
+}
+
+/* The name is hidden while the Introduction is on screen */
+.globalHeader:has(a[href="#intro"][aria-current]) .navName{
+    opacity: 0;
+    visibility: hidden;
+}
+
+.timeline{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* The vertical line */
+.timeline::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 6px;
+    width: 2px;
+    background-color: white;
+    box-shadow: 0 0 4px black;
+}
+
+.globalHeader a, .footer{
     color: white;
     text-decoration: none;
     text-shadow: 3px 3px 3px black;
 
-    /* font-family:Arial, Helvetica, sans-serif; */
     word-wrap: break-word;
     word-break: break-word;
 }
 
 .globalHeader a{
+    position: relative;
+    padding: 6px 28px 6px 0;
     transition: color linear 0.3s;
 
-    font-weight:bold;
-    font-size:x-large;
+    font-weight: bold;
+    font-size: large;
+    text-shadow: 0 0 4px black, 2px 2px 3px black;
 }
 
-.globalHeader a:hover{
+/* A dot on the line for each link */
+.globalHeader a::after{
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 4px black;
+    transition: background-color linear 0.3s, transform linear 0.3s;
+}
+
+.globalHeader a:hover,
+.globalHeader a[aria-current]{
     color: yellow;
+}
+
+/* The section (or page) currently being displayed */
+.globalHeader a[aria-current]::after{
+    background-color: yellow;
+    transform: translateY(-50%) scale(1.4);
 }
 
 .footer{
@@ -69,7 +139,7 @@ html, body{
     /* margin: auto auto; */
     /* margin-bottom: 10px; */
     /* width: 100vw; */
-    height: 90vh;
+    min-height: 90vh;
     padding: 5vh 20px 5vh 20px;
 
     color: white;
@@ -85,34 +155,128 @@ html, body{
     text-shadow: 3px 3px 3px black;
 }
 
-.siteBtn {
-    border: solid 1px black;
-    padding: 0.3em 0.3em 0.3em 0.3em ;
+/* ---------- Moving backgrounds ---------- */
 
-    background-color:slateblue;
-
-    font-size: larger;
-
-    text-shadow: 0 0 0;
-
-    transition: background-color 0.3s linear;
+.content{
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(0); /* keeps each background inside its own section */
 }
 
-.githubBtn:hover{
-    background-color: darkslateblue;
+/* A slightly oversized copy of the section's image, moved by background.js */
+.content::before{
+    content: "";
+    position: fixed;
+    inset: -4%;
+    z-index: -1;
+
+    background-color: inherit;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+
+    transform: translate(calc(var(--mouse-x, 0) * -1.5vw), calc(var(--mouse-y, 0) * -1.5vh));
+    transition: transform 0.4s ease-out;
 }
 
-.linkedInBtn{
-    background-color: blue;
+@media (prefers-reduced-motion: reduce){
+    .content::before{
+        transform: none;
+        transition: none;
+    }
 }
 
-.linkedInBtn:hover{
-    background-color: darkblue;
+/* Each section is exactly one screen tall, padding and border included,
+   so one scroll lands on the next section */
+.content{
+    box-sizing: border-box;
+    min-height: 100vh;
 }
 
-.siteBtn a{
-    color: white;
-    text-decoration: none;
-    height: 100%;
+/* Leave room for the name at the top */
+section > .content,
+.globalHeader ~ .content{
+    padding-top: 64px;
+}
+
+/* Side margins: 12% of the window width, up to 220px */
+.content{
+    padding-left: clamp(24px, 12vw, 220px);
+    padding-right: clamp(24px, 12vw, 220px);
+}
+
+/* Keep the Projects and Credits panels inside those margins */
+.projects .projectShowcase,
+.credits .creditsSection{
+    box-sizing: border-box;
     width: 100%;
+}
+
+/* Very short windows can't fit a whole section, so don't force snapping */
+@media (max-height: 550px){
+    html{
+        scroll-snap-type: y proximity;
+    }
+}
+
+/* ---------- Icons ---------- */
+
+/* Icon and heading text sit side by side as two separate blocks */
+.content h1:has(> .bi){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75em;
+}
+
+.content h1 > .bi{
+    flex-shrink: 0;
+}
+
+.globalHeader a .bi{
+    margin-right: 8px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablets and below */
+@media (max-width: 900px){
+    html{
+        /* mandatory snapping traps scrolling in sections taller than the screen */
+        scroll-snap-type: y proximity;
+    }
+
+    .navName{
+        font-size: x-large;
+    }
+
+    .globalHeader a{
+        font-size: medium;
+    }
+
+    .content{
+        padding: 40px 24px 40px 24px;
+        /* fixed backgrounds are janky/unsupported on mobile browsers */
+        background-attachment: scroll;
+    }
+
+    /* extra room at the end of each page so the widget doesn't cover content */
+    body > .content:last-child,
+    section:last-of-type > .content{
+        padding-bottom: 200px;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px){
+    .globalHeader{
+        right: 8px;
+        bottom: 8px;
+        gap: 6px;
+    }
+
+    .globalHeader a{
+        padding: 4px 24px 4px 0;
+        font-size: small;
+    }
 }
